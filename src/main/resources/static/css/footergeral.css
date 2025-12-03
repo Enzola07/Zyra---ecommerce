@@ -1,0 +1,12 @@
+.footergeral {
+    color: #FFFFFF;
+    background-color: #44006DFF;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9rem;
+    border-top: 1px solid #ccc;
+}
+.footergeral p {
+    color: #FFFFFF;
+    text-decoration: none;
+}

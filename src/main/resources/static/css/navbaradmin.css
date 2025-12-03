@@ -1,0 +1,42 @@
+
+header {
+    background-color: #44006DFF;
+    color: white;
+}
+
+
+
+
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Isso vai jogar a casinha para a direita */
+    padding: 0 20px; /* Opcional: adiciona espaçamento lateral */
+}
+
+
+
+.logo-icon{
+    font-size: 2em;
+    color: #44006DFF;
+    margin-right: 10px;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    margin-left: -1000px;
+
+}
+
+
+
+.svger {
+    width: 50px;
+
+}
+
+
+
+
+

@@ -1,0 +1,145 @@
+:root {
+    --primary-color: #44006DFF;
+    --secondary-color: #ffffff;
+    --bg-color: #f9f9f9;
+    --text-color: #333;
+    --border-color: #ddd;
+    --hover-color: #44006DFF;
+    --danger-color: #e74c3c;
+    --success-color: #2ecc71;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+row{
+    align-items: center;
+}
+
+main {
+    flex-grow: 1;
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+}
+
+.card {
+    background-color: var(--secondary-color);
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    width: 1000px;
+    min-height: 500px;
+    height: auto;
+    padding: 25px;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+.card-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    background-color: #44006DFF;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background-color: #44006DFF;
+    transform: scale(1.01);
+}
+
+.alert {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    background-color: var(--success-color);
+    color: white;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border-color);
+    text-align: left;
+    flex-wrap: wrap;
+    flex-direction: row;
+}
+
+th {
+    background-color: #f2f2f2;
+    font-weight: 600;
+}
+
+tr:hover {
+    background-color: #fdf6ef;
+}
+
+.edit, .delete {
+    margin-right: 0px;
+    text-decoration: none;
+    color: var(--text-color);
+}
+
+.edit:hover {
+    color: #44006DFF;
+
+}
+
+.delete  {
+    color: var(--danger-color);
+}
+
+.delete:hover  {
+    opacity: 0.8;
+}
+
+.footer {
+        font-size: 0.9em;
+    }
+
+.row {
+    display: flex;
+    justify-content: center; /* centraliza horizontalmente os filhos */
+    align-items: center;     /* centraliza verticalmente se houver altura */
+}
+
+/* centraliza o conteúdo dentro da coluna */
+.col-md-12 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 0 15px; /* mantém espaçamento lateral padrão */
+}
+
+

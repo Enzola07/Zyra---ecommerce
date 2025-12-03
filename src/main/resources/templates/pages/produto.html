@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+
+    <title th:text="${produto.nome} + ' • Zyra'">Produto • Zyra</title>
+    <meta name="description" th:content="${produto.descricao}" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <link rel="stylesheet" th:href="@{/css/footer.css}">
+    <link rel="stylesheet" th:href="@{/css/produto.css}">
+</head>
+
+<body>
+
+<!-- ✅ NAVBAR -->
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<main class="container">
+
+    <!-- ✅ GRID PRINCIPAL (IMAGEM + INFO + BOTÃO) -->
+    <section class="product-grid">
+
+        <!-- IMAGEM -->
+        <div class="product-image">
+            <img
+                    th:src="${produto.imagemUrl}"
+                    th:alt="${produto.nome}"
+                    alt="Imagem do produto"
+            />
+        </div>
+
+        <!-- DETALHES -->
+        <div class="product-details">
+
+            <!-- TÍTULO -->
+            <h1 class="product-title" th:text="${produto.nome}">
+                Nome do Produto
+            </h1>
+
+            <!-- AVALIAÇÃO -->
+            <div class="rating-row">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                </div>
+                <span class="rating-count">(128 avaliações)</span>
+            </div>
+
+            <!-- PREÇO -->
+            <div class="product-price">
+                R$ <span th:text="${produto.precoVenda}">0,00</span>
+            </div>
+
+            <!-- FORMULÁRIO -->
+            <form class="cart-form-vertical" th:action="@{/cart/add}" method="post">
+                <input type="hidden" name="productId" th:value="${produto.id}" />
+
+                <h2>Quantidade</h2>
+
+                <input type="number" name="quantity" min="1" value="1" class="qty-input-full"/>
+
+                <button type="submit" class="btn-primary-full">
+                    <i class="fas fa-cart-shopping"></i>
+                    Adicionar ao carrinho
+                </button>
+            </form>
+
+            <!-- ✅ DESCRIÇÃO AGORA FICA AQUI -->
+            <section class="product-description">
+                <h2>Descrição</h2>
+                <p th:text="${produto.descricao}">
+                    Descrição do produto
+                </p>
+            </section>
+
+            <!-- ✅ META LOGO ABAIXO -->
+            <section class="product-meta">
+                <div>
+                    <strong>Categoria:</strong>
+                    <span th:text="${produto.categoriaId}">Categoria</span> ›
+                    <span th:text="${produto.subCategoria}">Subcategoria</span>
+                </div>
+
+                <div>
+                    <strong>Código do produto:</strong>
+                    <span th:text="${produto.codigo}">0000</span>
+                </div>
+            </section>
+
+        </div>
+
+    </section>
+</main>
+
+<!-- ✅ FOOTER -->
+<div th:replace="fragments/footer :: footer"></div>
+
+<script src="/js/produto.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Política de Troca e Devolução</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!--Font Awesome-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!--  CSS customizados  -->
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <link rel="stylesheet" th:href="@{/css/footer.css}">
+    <link rel="stylesheet" th:href="@{/css/politica-de-troca.css}">
+</head>
+<body>
+<div th:replace="fragments/navbar :: navbar"></div>
+
+
+<div class="page">
+    <div class="container">
+        <header class="page-header">
+            <h1>Política de Troca e Devolução</h1>
+            <p>Última atualização: 25/11/2025</p>
+        </header>
+
+        <div class="alert">
+            <img src="https://unpkg.com/lucide-static/icons/alert-circle.svg" alt="" class="icon" />
+            <p>
+                Esta política está em conformidade com o Código de Defesa do Consumidor (Lei nº 8.078/90) e com o Decreto
+                Federal nº 7.962/2013 que regulamenta o comércio eletrônico no Brasil.
+            </p>
+        </div>
+
+        <section class="card">
+            <div class="card-content">
+                <h2>1. Direito de Arrependimento</h2>
+                <p>
+                    De acordo com o artigo 49 do Código de Defesa do Consumidor, você tem o direito de desistir da compra no
+                    prazo de <strong>7 (sete) dias corridos</strong> a partir da data de recebimento do produto, sem
+                    necessidade de justificativa.
+                </p>
+                <p class="muted">
+                    Neste caso, todos os valores pagos, incluindo frete, serão devolvidos integralmente, com exceção do custo
+                    de devolução do produto, que ficará a cargo do consumidor.
+                </p>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-content">
+                <h2>2. Prazo para Troca</h2>
+                <p>
+                    Além do direito de arrependimento, oferecemos um prazo estendido de <strong>30 (trinta) dias corridos</strong> a partir
+                    da data de recebimento para solicitar troca ou devolução por qualquer motivo.
+                </p>
+                <div class="note">
+                    <p>
+                        <strong>Observação:</strong> Para trocas realizadas após o período de 7 dias (direito de arrependimento),
+                        o frete de devolução é por conta do cliente, exceto em casos de defeito de fabricação ou divergência com
+                        o pedido.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-content">
+                <h2>3. Condições para Troca</h2>
+                <p>Para que a troca ou devolução seja aceita, o produto deve:</p>
+                <div class="checklist">
+                    <div class="check-item">
+                        <img src="https://unpkg.com/lucide-static/icons/check-circle.svg" alt="" class="icon success" />
+                        <p>Estar em perfeitas condições, sem sinais de uso ou desgaste</p>
+                    </div>
+                    <div class="check-item">
+                        <img src="https://unpkg.com/lucide-static/icons/check-circle.svg" alt="" class="icon success" />
+                        <p>Estar na embalagem original, com etiquetas e lacres intactos</p>
+                    </div>
+                    <div class="check-item">
+                        <img src="https://unpkg.com/lucide-static/icons/check-circle.svg" alt="" class="icon success" />
+                        <p>Acompanhar todos os acessórios, manuais e brindes que vieram junto</p>
+                    </div>
+                    <div class="check-item">
+                        <img src="https://unpkg.com/lucide-static/icons/check-circle.svg" alt="" class="icon success" />
+                        <p>Incluir a nota fiscal ou comprovante de compra</p>
+                    </div>
+                </div>
+
+                <div class="warning">
+                    <h3>
+                        <img src="https://unpkg.com/lucide-static/icons/x-circle.svg" alt="" class="icon danger" />
+                        Não aceitamos devolução de:
+                    </h3>
+                    <ul>
+                        <li>Produtos com embalagem violada ou danificada</li>
+                        <li>Produtos com sinais de uso, lavagem ou alteração</li>
+                        <li>Produtos sem nota fiscal ou comprovante de compra</li>
+                        <li>Produtos personalizados ou feitos sob encomenda</li>
+                        <li>Produtos de higiene pessoal, cosméticos ou perecíveis (após abertos)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-content">
+                <h2>4. Como Solicitar a Troca</h2>
+                <div class="steps">
+                    <div>
+                        <h3>Passo 1: Entre em contato</h3>
+                        <p>
+                            Envie um e-mail para <strong>trocas@empresa.com.br</strong> ou entre em contato pelo WhatsApp
+                            <strong>(11) 91234-5678</strong> informando o número do pedido e o motivo da troca.
+                        </p>
+                    </div>
+                    <div>
+                        <h3>Passo 2: Autorização</h3>
+                        <p>
+                            Nossa equipe analisará sua solicitação em até 24 horas úteis e enviará as instruções para devolução,
+                            incluindo o código de autorização de postagem (quando aplicável).
+                        </p>
+                    </div>
+                    <div>
+                        <h3>Passo 3: Envio do produto</h3>
+                        <p>
+                            Embale o produto adequadamente e envie para o endereço indicado. Guarde o código de rastreamento para
+                            acompanhar a devolução.
+                        </p>
+                    </div>
+                    <div>
+                        <h3>Passo 4: Análise e conclusão</h3>
+                        <p>
+                            Ao recebermos o produto, faremos a análise em até 5 dias úteis. Se aprovado, processaremos o reembolso
+                            ou enviaremos o novo produto.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-content">
+                <h2>5. Produtos com Defeito</h2>
+                <p>
+                    Caso o produto apresente defeito de fabricação, você pode solicitar a troca ou reparo dentro do prazo de
+                    garantia legal (90 dias) ou contratual (conforme especificado no produto).
+                </p>
+                <p>
+                    Para produtos com defeito, o frete de ida e volta é por nossa conta.
+                </p>
+                <div class="note">
+                    <p>
+                        <strong>Importante:</strong> Antes de solicitar a troca por defeito, entre em contato com nosso suporte técnico. Muitos
+                        problemas podem ser resolvidos remotamente, sem necessidade de devolução.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-content">
+                <h2>6. Reembolso</h2>
+                <p>
+                    Após a aprovação da devolução, o reembolso será processado em até <strong>10 (dez) dias úteis</strong> na mesma forma de
+                    pagamento utilizada na compra:
+                </p>
+                <ul class="bullet-list">
+                    <li><strong>Cartão de crédito:</strong> O estorno aparecerá na sua próxima fatura ou na seguinte</li>
+                    <li><strong>Cartão de débito ou PIX:</strong> O valor será creditado na conta em até 10 dias úteis</li>
+                    <li><strong>Boleto bancário:</strong> Informe seus dados bancários para transferência</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-content">
+                <h2>7. Divergência no Pedido</h2>
+                <p>
+                    Se você recebeu um produto diferente do pedido ou com erro na quantidade, entre em contato imediatamente.
+                    Nestes casos, providenciaremos a troca sem qualquer custo para você, incluindo o frete de devolução e
+                    reenvio.
+                </p>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-content">
+                <h2>8. Contato</h2>
+                <p>Para mais informações sobre nossa política de troca ou para solicitar uma devolução:</p>
+                <div class="contact-list">
+                    <p>E-mail: <strong>trocas@empresa.com.br</strong></p>
+                    <p>WhatsApp: <strong>(11) 12345-6789</strong></p>
+                    <p>Telefone: <strong>(11) 1234-5678</strong></p>
+                    <p>Horário de atendimento: Segunda a sexta, das 9h às 18h</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+<div th:replace="fragments/footer :: footer"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</body>
+</html>
+

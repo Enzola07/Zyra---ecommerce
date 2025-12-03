@@ -1,0 +1,168 @@
+:root{
+    --primary: #d9a95b; /* tom de laranja */
+    --bg-dark: rgba(0, 0, 0, 0.6);
+    --input-h:60px;
+    --radius:6px;
+    bg-overlay-darkness: rgba(0, 0, 0, 0.6);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body,html{
+    font-family:'Roboto',sans-serif;
+    background-image: url('../img/estadio.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    padding:40px 20px;
+    color:#fff;
+
+}
+
+.navLogin {
+    background-color: rgba(51, 33, 29);
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.divNavLogin {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+.titleNavLogin {
+    text-decoration: none;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.itensNavLogin {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+    margin: 0;
+    padding: 0;
+}
+
+.itemNavLogin {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+}
+.logoo {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+
+}
+
+.card{
+    width: 900px;
+    height: auto;
+    background:var(--bg-dark);
+    border-radius:5px;
+    padding:48px 60px 60px;
+    box-shadow:0 4px 8px rgba(0,0,0,0.6);
+    margin-top: 50px;
+}
+.section-title{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:48px;
+    letter-spacing:2px;
+    color:var(--primary);
+    margin-bottom:32px;
+}
+.sub-title{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:40px;
+    letter-spacing:2px;
+    color:var(--primary);
+    margin:48px 0 24px;
+}
+form{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    grid-column-gap:32px;
+    grid-row-gap:24px;
+}
+label{
+    display:block;
+    text-transform:uppercase;
+    font-size:14px;
+    font-weight:500;
+    letter-spacing:1px;
+    color:var(--primary);
+    margin-bottom:6px;
+}
+input,select,button{
+    width:100%;
+    height: 40px;
+    background:#fff;
+    border:3px solid var(--primary);
+    border-radius:var(--radius);
+    padding:0 18px;
+    font-size:18px;
+    outline:none;
+}
+input:focus,select:focus{
+    box-shadow:0 0 0 3px rgba(246,168,0,0.4);
+}
+.full{
+    grid-column: 1 / -1;
+
+}
+
+
+button{
+    margin-top: 15px;
+    background:var(--primary);
+    color:#fff;
+    font-weight:600;
+    letter-spacing:1px;
+    cursor:pointer;
+    transition:opacity .2s;
+    border:none;
+}
+button:hover{opacity:0.9;}
+
+.full.actions {
+    grid-column: 1 / -1;       /* ocupa toda a largura da grade */
+    display: flex;
+    gap: 12px;                 /* espaço entre os botões */
+    margin-top: 8px;
+}
+
+.full.actions button,
+.full.actions a.cancel-button {
+    flex: 1;                   /* faz cada botão crescer igualmente */
+    height: 44px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border: none;
+    border-radius: var(--radius);
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;     /* remove sublinhado do link */
+}
+
+.full.actions button:hover,
+.full.actions a.cancel-button:hover {
+    opacity: 0.9;
+}
+

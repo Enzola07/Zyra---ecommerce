@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Compra realizada com sucesso</title>
+
+    <style>
+        /* ============================ */
+        /*         RESET / BASE         */
+        /* ============================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: oklch(0.98 0.005 85);
+            color: oklch(0.15 0 0);
+            font-family: "Geist", sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* ============================ */
+        /*            CARD              */
+        /* ============================ */
+        .card {
+            width: 100%;
+            max-width: 650px;
+            background: white;
+            border: 1px solid oklch(0.88 0.01 85);
+            border-radius: 20px;
+            padding: 50px 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ============================ */
+        /*      CHECK ICON + EFFECT     */
+        /* ============================ */
+        .success-icon-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: scale(0);
+            animation: fadeScale 0.7s forwards ease-out 0.15s;
+        }
+
+        .check-circle {
+            width: 90px;
+            height: 90px;
+            color: oklch(0.68 0.19 145);
+            position: relative;
+        }
+
+        .pulse {
+            position: absolute;
+            inset: 0;
+            background: oklch(0.68 0.19 145 / 0.25);
+            border-radius: 50%;
+            animation: ping 1.5s infinite;
+        }
+
+        /* ============================ */
+        /*     MAIN TEXT + ANIMATION    */
+        /* ============================ */
+        h1 {
+            font-size: 40px;
+            font-weight: 400;
+            margin-bottom: 15px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: rise 0.7s forwards ease-out 0.45s;
+        }
+
+        p.description {
+            font-size: 18px;
+            color: oklch(0.5 0 0);
+            max-width: 400px;
+            margin: 0 auto 30px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: rise 0.7s forwards ease-out 0.65s;
+        }
+
+        /* ============================ */
+        /*       ORDER DETAILS BOX      */
+        /* ============================ */
+        .order-box {
+            background: oklch(0.96 0.01 85 / 0.5);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 35px;
+
+            opacity: 0;
+            transform: translateY(20px);
+            animation: rise 0.7s forwards ease-out 0.85s;
+        }
+
+        .order-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .order-row:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ============================ */
+        /*         PROGRESS STEPS       */
+        /* ============================ */
+        .steps {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+
+            opacity: 0;
+            transform: translateY(20px);
+            animation: rise 0.7s forwards ease-out 1.05s;
+        }
+
+        .step {
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .step-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .done {
+            background: oklch(0.68 0.19 145);
+            color: white;
+        }
+
+        .pending {
+            background: oklch(0.94 0.01 85);
+            color: oklch(0.5 0 0);
+        }
+
+        .line {
+            width: 50px;
+            height: 3px;
+            background: oklch(0.88 0.01 85);
+            margin-bottom: 22px;
+        }
+
+        /* ============================ */
+        /*          BUTTONS             */
+        /* ============================ */
+        .btn-area {
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+
+            opacity: 0;
+            transform: translateY(20px);
+            animation: rise 0.7s forwards ease-out 1.25s;
+        }
+
+        .btn-black {
+            background: oklch(0.2 0 0);
+            color: white;
+        }
+
+        button {
+            flex: 1;
+            width: 200px;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+        }
+
+
+        .btn-primary {
+            background: oklch(0.2 0 0);
+            color: white;
+        }
+
+        .btn-outline {
+            border: 1px solid oklch(0.88 0.01 85);
+            background: transparent;
+        }
+
+        /* ============================ */
+        /*      FOOTER NOTE             */
+        /* ============================ */
+        .footer-note {
+            font-size: 14px;
+            color: oklch(0.5 0 0);
+            margin-top: 25px;
+
+            opacity: 0;
+            animation: fadeIn 1s forwards ease-out 1.45s;
+        }
+
+        /* ============================ */
+        /*         CONFETTI             */
+        /* ============================ */
+        .confetti {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            animation: fall linear forwards;
+            opacity: 0.9;
+        }
+
+        /* ============================ */
+        /*         ANIMATIONS           */
+        /* ============================ */
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fadeScale {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes rise {
+            to {
+                opacity: 1;
+                transform: translateY(0px);
+            }
+        }
+
+        @keyframes ping {
+            0% { transform: scale(1); opacity: 0.8; }
+            80% { transform: scale(2.5); opacity: 0; }
+            100% { opacity: 0; }
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <!-- CONFETTI -->
+    <div class="confetti" id="confetti"></div>
+
+    <!-- ICON -->
+    <div class="success-icon-wrapper">
+        <div class="check-circle">
+            <div class="pulse"></div>
+            <!-- SVG Check -->
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M9 12l2 2l4-4" />
+            </svg>
+        </div>
+    </div>
+
+    <!-- TEXT -->
+    <h1>Compra realizada com sucesso!</h1>
+    <p class="description">Obrigado pela sua compra. Seu pedido foi confirmado e está sendo preparado para envio.</p>
+
+    <!-- ORDER BOX -->
+    <div class="order-box">
+        <div class="order-row">
+            <span style="color: oklch(0.5 0 0)">Número do pedido</span>
+            <span style="font-family: monospace;">#ORD-2024-1547</span>
+        </div>
+        <div class="order-row">
+            <span style="color: oklch(0.5 0 0)">Data estimada de entrega</span>
+            <span>15 - 18 de dezembro</span>
+        </div>
+        <div class="order-row">
+            <span style="color: oklch(0.5 0 0)">Total pago</span>
+            <span style="font-size: 18px;"
+                  th:text="'R$ ' + ${#numbers.formatDecimal(total, 1, 'POINT', 2, 'COMMA')}">
+    R$ 0,00
+</span>
+        </div>
+    </div>
+
+    <!-- STEPS -->
+    <!-- STEPS -->
+    <div class="steps">
+        <!-- Step 1 -->
+        <div class="step">
+            <div class="step-circle done">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M9 12l2 2l4-4" />
+                </svg>
+            </div>
+            Confirmado
+        </div>
+
+        <div class="line"></div>
+
+        <!-- Step 2 -->
+        <div class="step">
+            <div class="step-circle pending">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="oklch(0.5 0 0)" stroke-width="2">
+                    <path d="M21 16V8a2 2 0 0 0-1.2-1.84l-7-3.11a2 2 0 0 0-1.6 0l-7 3.11A2 2 0 0 0 3 8v8a2 2 0 0 0 1.2 1.84l7 3.11a2 2 0 0 0 1.6 0l7-3.11A2 2 0 0 0 21 16z" />
+                    <path d="M7.5 4.21L12 6.1l4.5-1.89" />
+                    <path d="M12 6.1V22" />
+                </svg>
+            </div>
+            Preparando
+        </div>
+
+        <div class="line"></div>
+
+        <!-- Step 3 -->
+        <div class="step">
+            <div class="step-circle pending">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="oklch(0.5 0 0)" stroke-width="2">
+                    <path d="M3 17h5l4 4h8V7H3z" />
+                    <path d="M13 12h4" />
+                    <path d="M13 9h4" />
+                </svg>
+            </div>
+            Em trânsito
+        </div>
+    </div>
+
+
+    <!-- BUTTONS -->
+    <div class="btn-area">
+        <a th:href="@{/home}">
+            <button class="btn-outline">Continuar comprando</button>
+        </a>
+        <a th:href="@{/home/carrinho}">
+            <button class="btn-black">Voltar</button>
+        </a>
+    </div>
+
+    <!-- FOOTER -->
+    <p class="footer-note">Enviamos um e-mail de confirmação com todos os detalhes do seu pedido.</p>
+</div>
+
+<script>
+    /* CONFETTI SCRIPT — Reproduz o estilo do seu React */
+    const confettiContainer = document.getElementById("confetti");
+
+    for (let i = 0; i < 30; i++) {
+        const el = document.createElement("div");
+        el.className = "confetti-piece";
+
+        el.style.left = Math.random() * 100 + "%";
+        el.style.top = "-20px";
+
+        const colors = [
+            "oklch(0.68 0.19 145)",
+            "oklch(0.2 0 0)",
+            "oklch(0.96 0.01 85)"
+        ];
+
+        el.style.background = colors[i % 3];
+        el.style.animationDuration = (2 + Math.random() * 2) + "s";
+        el.style.animationDelay = (Math.random() * 0.5) + "s";
+
+        confettiContainer.appendChild(el);
+    }
+</script>
+
+</body>
+</html>

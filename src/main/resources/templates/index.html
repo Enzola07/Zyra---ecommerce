@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <title>Zyra - Sua Loja de Produtos Esportivos</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Zyra - Produtos esportivos de qualidade para atletas e entusiastas" name="description">
+    <meta content="esportes, produtos esportivos, equipamentos, tênis, roupas esportivas" name="keywords">
+
+    <!-- Google Fonts -->
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- CSS Customizado -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+
+</head>
+<body>
+
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<!-- Hero Section -->
+<section id="inicio" class="hero-section">
+    <div id="heroCarousel" class="carousel slide carousel-fade" data-ride="carousel">
+        <div class="carousel-inner" style="z-index: 1;">
+
+            <div class="carousel-item active">
+                <div class="hero-slide hero-slide-1"></div>
+            </div>
+
+            <div class="carousel-item">
+                <div class="hero-slide hero-slide-2"></div>
+            </div>
+
+            <div class="carousel-item">
+                <div class="hero-slide hero-slide-3"></div>
+            </div>
+        </div>
+
+        <a class="carousel-control-prev" href="#heroCarousel" role="button" data-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+            <span class="sr-only">Anterior</span>
+        </a>
+
+        <a class="carousel-control-next" href="#heroCarousel" role="button" data-slide="next">
+            <span class="carousel-control-next-icon"></span>
+            <span class="sr-only">Próximo</span>
+        </a>
+    </div>
+</section>
+
+<section class="category-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Procure por Categorias</h2>
+            <p class="section-subtitle">Encontre o que você procura em poucos cliques.</p>
+        </div>
+
+        <div class="category-container">
+
+          <a th:href="@{/home/acessorios}"> <div class="category-box-equipamentos"></div></a>
+
+            <a th:href="@{/home/roupas}"><div class="category-box-vestimentas"></div></a>
+        </div>
+    </div>
+</section>
+
+
+<!-- Promo Section -->
+<section class="promo-section">
+    <div class="container">
+        <div class="promo-content">
+            <h2 class="promo-title">Oferta Especial</h2>
+            <p class="promo-text">Aproveite nossas promoções imperdíveis!</p>
+            <p class="promo-subtext">Válido de 30/05/25 até 15/12/25</p>
+            <a href="#produtos" class="btn btn-promo">Ver Ofertas</a>
+        </div>
+    </div>
+</section>
+
+<!-- Products Section -->
+<section id="produtos" class="products-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Produtos em Destaque</h2>
+            <p class="section-subtitle">Os melhores produtos esportivos selecionados para você</p>
+        </div>
+
+        <div class="product-carousel-wrapper">
+            <div class="product-carousel-container">
+
+                <div class="product-carousel">
+                    <div class="product-track">
+
+                        <!-- Produto -->
+                        <div class="product-card" th:each="produto : ${produtos}">
+                            <a th:href="@{'/produto/' + ${produto.id}}" class="product-link">
+                            <div class="product-image-wrapper">
+                                <img th:src="${produto.imagemUrl}" alt="Imagem do Produto"
+                                     class="product-image">
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-name" th:text="${produto.nome}"></h3>
+                                <div class="product-price">
+                                    <span class="current-price" th:text="${produto.precoVenda}"></span>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="btn btn-add-cart">
+                                        <i class="fas fa-shopping-cart"></i> Adicionar
+                                    </button>
+                                </div>
+                            </div>
+                                </a>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="sobre" class="about-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Sobre a Zyra</h2>
+            <p class="section-subtitle">Conheça nossa história e valores</p>
+        </div>
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="about-content">
+                    <h3>Nossa História</h3>
+                    <p>Desde o início, a Zyra nasceu com um propósito simples: transformar paixão por esportes em
+                        movimento, saúde e superação. Fundada por atletas e entusiastas, a empresa surgiu em 2025
+                        com o
+                        desejo de criar produtos que acompanhem cada passo, corrida e conquista de seus
+                        usuários.</p>
+                    <h3>Nossa Visão</h3>
+                    <p>Na Zyra, acreditamos que o esporte é uma ponte para uma vida melhor. Nossa visão é ser
+                        referência
+                        global em produtos esportivos acessíveis e de alta performance, motivando pessoas de todas
+                        as
+                        idades a se moverem mais, viverem melhor e se desafiarem diariamente.</p>
+                    <ul class="about-features">
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            Inovação contínua em materiais e tecnologias
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            Compromisso com sustentabilidade e acessibilidade
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            Inspiração para um estilo de vida ativo e equilibrado
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="about-image">
+                    <img src="/img/logo.svg" alt="Logo Zyra" class="img-fluid">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section id="servicos" class="services-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Nossos Serviços</h2>
+            <p class="section-subtitle">Tudo que você precisa para seu esporte favorito</p>
+        </div>
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-volleyball-ball"></i>
+                    </div>
+                    <div class="service-content">
+                        <h4>Produtos para Vôlei</h4>
+                        <p>É um esporte coletivo muito popular, jogado por duas equipes em uma quadra dividida por
+                            uma
+                            rede. O objetivo é fazer a bola tocar o chão do lado adversário, marcando pontos,
+                            enquanto
+                            se evita que isso aconteça do próprio lado.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-basketball-ball"></i>
+                    </div>
+                    <div class="service-content">
+                        <h4>Produtos para Basquete</h4>
+                        <p>O basquete é um esporte coletivo criado em 1891 por James Naismith, um professor
+                            canadense,
+                            nos Estados Unidos. O objetivo do jogo é simples: fazer pontos arremessando a bola
+                            dentro da
+                            cesta do adversário, que fica a 3,05 metros de altura.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="service-content">
+                        <h4>Atendimento Especializado</h4>
+                        <p>Nossa equipe está pronta para ajudar você a escolher o produto certo para seu esporte ou
+                            objetivo. Atendimento online ou na loja física.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <div class="service-content">
+                        <h4>Entrega Rápida</h4>
+                        <p>Cometas demoram anos para aparecer. A sua entrega, minutos. Entregamos em todo o Brasil
+                            com
+                            rapidez e segurança.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">O que Nossos Clientes Dizem</h2>
+            <p class="section-subtitle">Depoimentos de quem confia na Zyra</p>
+        </div>
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <img src="img/testimonial-1.jpg" alt="Joana" class="testimonial-avatar">
+                        <div class="testimonial-info">
+                            <h5>Joana</h5>
+                            <p>Advogada</p>
+                        </div>
+                    </div>
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">Produtos de altíssima qualidade! Comprei uma luva de treino na Zyra
+                        e
+                        fiquei impressionado com o conforto e a durabilidade. Obrigado pelo excelente
+                        atendimento!</p>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <img src="img/testimonial-2.jpg" alt="Jonas" class="testimonial-avatar">
+                        <div class="testimonial-info">
+                            <h5>Jonas</h5>
+                            <p>Arquiteto</p>
+                        </div>
+                    </div>
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">A Zyra virou minha loja favorita! Tudo chega rápido, bem embalado e
+                        exatamente como descrito. Obrigada por sempre manterem o padrão lá em cima!</p>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <img src="img/testimonial-3.jpg" alt="Janete" class="testimonial-avatar">
+                        <div class="testimonial-info">
+                            <h5>Janete</h5>
+                            <p>Vereadora</p>
+                        </div>
+                    </div>
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">Muito feliz com minha compra! Além do material ser top, o suporte da
+                        equipe da Zyra foi super atencioso. Gratidão pelo cuidado com os clientes!</p>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <img src="img/testimonial-4.jpg" alt="João" class="testimonial-avatar">
+                        <div class="testimonial-info">
+                            <h5>João</h5>
+                            <p>Trabalhador de linha</p>
+                        </div>
+                    </div>
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">Parabéns, Zyra! Atendimento nota 10 e acessórios que realmente fazem
+                        a
+                        diferença na performance. Recomendo de olhos fechados!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<div th:replace="fragments/footer :: footer"></div>
+
+<!-- jQuery (necessário para Bootstrap 4) -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<!-- Bootstrap JS (necessário para dropdown e carrossel) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Custom JS -->
+<script src="../static/js/home.js"></script>
+<script src="../static/js/navbar.js"></script>
+</body>
+
+</html>

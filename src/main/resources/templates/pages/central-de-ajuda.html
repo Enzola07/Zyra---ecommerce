@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Central de Ajuda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!--Font Awesome-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS customizado -->
+    <link rel="stylesheet" th:href="@{/css/central-de-ajuda.css}" />
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <link rel="stylesheet" th:href="@{/css/footer.css}">
+</head>
+<body>
+<div th:replace="fragments/navbar :: navbar"></div>
+<div class="page">
+    <div class="container">
+        <header class="page-header">
+            <h1>Central de Ajuda</h1>
+            <p>Encontre respostas para as perguntas mais frequentes</p>
+        </header>
+
+        <section class="card">
+            <div class="card-header">
+                <h2>Pedidos e Entregas</h2>
+                <p>Informações sobre seu pedido e prazos de entrega</p>
+            </div>
+            <div class="card-content">
+                <details class="accordion-item">
+                    <summary>Como faço para rastrear meu pedido?</summary>
+                    <div class="accordion-content">
+                        Após a confirmação do pagamento, você receberá um e-mail com o código de rastreamento. Você também pode
+                        acompanhar o status do seu pedido na área "Meus Pedidos" do site.
+                    </div>
+                </details>
+                <details class="accordion-item">
+                    <summary>Qual é o prazo de entrega?</summary>
+                    <div class="accordion-content">
+                        O prazo de entrega varia de acordo com sua localização e o método de envio escolhido. Geralmente, o prazo
+                        é de 5 a 15 dias úteis para todo o Brasil. Você pode consultar o prazo estimado durante o processo de
+                        checkout.
+                    </div>
+                </details>
+                <details class="accordion-item">
+                    <summary>Posso alterar o endereço de entrega?</summary>
+                    <div class="accordion-content">
+                        Sim, você pode alterar o endereço de entrega antes do envio do produto. Entre em contato com nosso
+                        suporte o quanto antes através do e-mail ou chat online.
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-header">
+                <h2>Pagamento</h2>
+                <p>Dúvidas sobre formas de pagamento e segurança</p>
+            </div>
+            <div class="card-content">
+                <details class="accordion-item">
+                    <summary>Quais formas de pagamento são aceitas?</summary>
+                    <div class="accordion-content">
+                        Aceitamos cartões de crédito (Visa, Mastercard, Elo, American Express), cartões de débito, PIX e boleto
+                        bancário. Todas as transações são processadas de forma segura através de nossos parceiros certificados.
+                    </div>
+                </details>
+                <details class="accordion-item">
+                    <summary>É seguro comprar no site?</summary>
+                    <div class="accordion-content">
+                        Sim, utilizamos criptografia SSL de última geração e todas as transações são processadas através de
+                        gateways de pagamento certificados PCI-DSS. Seus dados financeiros estão totalmente protegidos.
+                    </div>
+                </details>
+                <details class="accordion-item">
+                    <summary>Posso parcelar minha compra?</summary>
+                    <div class="accordion-content">
+                        Sim, oferecemos parcelamento em até 12x sem juros no cartão de crédito para compras acima de R$ 100,00.
+                        As opções de parcelamento são apresentadas durante o checkout.
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-header">
+                <h2>Trocas e Devoluções</h2>
+                <p>Informações sobre nossa política de trocas</p>
+            </div>
+            <div class="card-content">
+                <details class="accordion-item">
+                    <summary>Qual é o prazo para solicitar uma troca?</summary>
+                    <div class="accordion-content">
+                        Você tem até 30 dias após o recebimento do produto para solicitar troca ou devolução, conforme previsto
+                        no Código de Defesa do Consumidor. Consulte nossa Política de Troca para mais detalhes sobre condições e
+                        procedimentos.
+                    </div>
+                </details>
+                <details class="accordion-item">
+                    <summary>Como funciona o processo de devolução?</summary>
+                    <div class="accordion-content">
+                        Entre em contato com nosso suporte, informe o motivo da devolução e enviaremos as instruções. O produto
+                        deve ser devolvido na embalagem original, sem sinais de uso. O reembolso é processado em até 10 dias
+                        úteis após recebermos o produto.
+                    </div>
+                </details>
+                <details class="accordion-item">
+                    <summary>Quem paga o frete da devolução?</summary>
+                    <div class="accordion-content">
+                        Se o produto apresentar defeito de fabricação ou divergência com o pedido, nós arcamos com os custos do
+                        frete. Em caso de arrependimento ou troca por preferência, o frete fica por conta do cliente.
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-header">
+                <h2>Conta e Cadastro</h2>
+                <p>Gerenciamento da sua conta</p>
+            </div>
+            <div class="card-content">
+                <details class="accordion-item">
+                    <summary>Como faço para criar uma conta?</summary>
+                    <div class="accordion-content">
+                        Clique no botão "Criar Conta" no canto superior direito do site e preencha o formulário com seus dados.
+                        Você também pode fazer login usando suas contas do Google ou Facebook.
+                    </div>
+                </details>
+                <details class="accordion-item">
+                    <summary>Esqueci minha senha, o que fazer?</summary>
+                    <div class="accordion-content">
+                        Na tela de login, clique em "Esqueci minha senha" e siga as instruções. Você receberá um e-mail com um
+                        link para redefinir sua senha.
+                    </div>
+                </details>
+                <details class="accordion-item">
+                    <summary>Como atualizo meus dados cadastrais?</summary>
+                    <div class="accordion-content">
+                        Após fazer login, acesse a seção "Minha Conta" e clique em "Editar Perfil". Lá você pode atualizar seus
+                        dados pessoais, endereços e preferências.
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <section class="support">
+            <h2>Ainda precisa de ajuda?</h2>
+            <p>Nossa equipe de suporte está disponível de segunda a sexta, das 9h às 18h</p>
+            <div class="support-grid">
+                <article class="card contact-card">
+                    <div class="card-content">
+                        <h3>E-mail</h3>
+                        <p>contato@empresa.com.br</p>
+                    </div>
+                </article>
+                <article class="card contact-card">
+                    <div class="card-content">
+                        <h3>Telefone</h3>
+                        <p>(11) 1234-5678</p>
+                    </div>
+                </article>
+                <article class="card contact-card">
+                    <div class="card-content">
+                        <h3>WhatsApp</h3>
+                        <p>(11) 91234-5678</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </div>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</body>
+</html>
+

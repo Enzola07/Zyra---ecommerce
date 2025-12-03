@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestão Escolar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/styleListagemAdmin.css}">
+</head>
+<body>
+<header>
+    <div th:replace="fragments/navbarAdmin :: navbarAdmin"></div>
+</header>
+
+<main>
+    <div class="row">
+        <div th:if="${mensagem}" class="alert alert-success alert-dismissible fade show">
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            <span th:text="${mensagem}"></span>
+        </div>
+
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Listagem de Usuários</span>
+                    <a th:href="@{/login/cadastrar}"    class="btn btn-primary" style="float: right">
+                        Novo Usuário
+                    </a>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table id="basic-datatables" class="display table table-striped table-hover">
+                            <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nome</th>
+                                <th>CPF</th>
+                                <th>Email</th>
+                                <th>Ações</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:if="${#lists.isEmpty(clientes)}">
+                                <td colspan="4">Nenhum registro encontrado</td>
+                            </tr>
+
+                            <tr th:each="cliente : ${clientes}">
+                                <td><span th:text="${cliente.id}">ID</span></td>
+                                <td><span th:text="${cliente.nome}">Nome</span></td>
+                                <td><span th:text="${cliente.cpf}">Nome</span></td>
+                                <td><span th:text="${cliente.email}">Email</span></td>
+                                <td>
+                                    <a th:href="@{/admin/clientes/alterar/{id}(id=${cliente.id})}" class="edit">
+                                        <i class="fa fa-edit" data-toggle="tooltip" title="Alterar"></i>
+                                    </a>
+
+                                    <a th:href="@{/admin/clientes/excluir/{id}(id=${cliente.id})}"
+                                       th:attr="data-confirm-delete='Você gostaria de apagar ' + ${cliente.nome} + '?'"
+                                       onclick="if (!confirm(this.getAttribute('data-confirm-delete'))) return false;"
+                                       class="delete">
+                                        <i class="fa fa-times" style="color: red; margin-left: 10px;"
+                                           data-toggle="tooltip" title="Excluir"></i>
+                                    </a>
+                                    
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+
+    <div th:replace="fragments/footergeral :: footergeral"></div>
+
+</footer>
+</body>
+</html>

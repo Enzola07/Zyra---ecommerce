@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Produto - Zyra</title>
+    <link rel="stylesheet" th:href="@{/css/cadastroProduto.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+
+<header>
+    <div class="logo-container">
+        <!--         Usando um ícone genérico que se assemelha ao logo. Você pode substituir por uma <img> se tiver o logo. -->
+
+        <div><a href="../home">
+            <img src="/img/Vector.svg" alt="logo" class="img-logo" style="width: 75px; height: auto; padding: 10px; color: black;
+"></a></div>
+        <h1>Sistema de Gestão Zyra</h1>
+        <div class="svger"><a href="../home">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                <!--!Font Awesome Free v7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
+                <path fill="#ffffff"
+                      d="M341.8 72.6C329.5 61.2 310.5 61.2 298.3 72.6L74.3 280.6C64.7 289.6 61.5 303.5 66.3 315.7C71.1 327.9 82.8 336 96 336L112 336L112 512C112 547.3 140.7 576 176 576L464 576C499.3 576 528 547.3 528 512L528 336L544 336C557.2 336 569 327.9 573.8 315.7C578.6 303.5 575.4 289.5 565.8 280.6L341.8 72.6zM304 384L336 384C362.5 384 384 405.5 384 432L384 528L256 528L256 432C256 405.5 277.5 384 304 384z"/>
+            </svg>
+        </a></div>
+    </div>
+</header>
+<div class="container">
+    <div class="form-card">
+
+        <form th:action="@{/admin/produtos/salvar}" method="post" th:object="${produto}" enctype="multipart/form-data"
+              class="product-form">
+            <section class="form-section">
+                <h2>Informações Básicas</h2>
+
+                <div class="form-group">
+                    <label for="product-name">Nome do Produto</label>
+                    <input type="text" th:field="*{nome}" id="product-name" placeholder="Ex: Camiseta de Algodão"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="product-sku">SKU (Código do Produto)</label>
+                    <input type="text" th:field="*{codigo}" id="product-sku" placeholder="Ex: CAM-ALG-001" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="product-description">Descrição Completa</label>
+                    <textarea th:field="*{descricao}" id="product-description" rows="4"
+                              placeholder="Descreva as características, materiais e benefícios do produto."
+                              required></textarea>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <h2>Preços e Impostos</h2>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cost-price">Preço de Custo (R$)</label>
+                        <input type="text" th:field="*{precoCusto}" id="cost-price" step="0.01" min="0" value="0.00"
+                               required>
+                    </div>
+                    <div class="form-group">
+                        <label for="sale-price">Preço de Venda (R$)</label>
+                        <input type="text" th:field="*{precoVenda}" id="sale-price" step="0.01" min="0" value="0.00"
+                               required>
+                    </div>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <h2>Estoque e Logística</h2>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="stock-quantity">Quantidade em Estoque</label>
+                        <input type="number" th:field="*{estoque}" id="stock-quantity" min="0" value="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-weight">Peso (kg)</label>
+                        <input type="text" th:field="*{peso}" id="product-weight" step="0.001" min="0" value="0.000"
+                               required>
+                    </div>
+                </div>
+
+                <div class="checkbox-wrapper-46">
+                    <input type="checkbox" name="destaque" th:checked="${produto.destaque}">
+                    <input type="hidden" name="destaque" value="false">
+                    <input class="inp-cbx" id="cbx-46" type="checkbox" name="destaque" value="true"/>
+                    <label class="cbx" for="cbx-46">
+                        <span>
+                            <svg width="18" height="15" viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <polyline points="1.5 6 4.5 9 10.5 1"></polyline>
+                            </svg>
+                        </span>
+                        <span>Produto em destaque</span>
+                    </label>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <h2>Organização e Mídia</h2>
+
+                <div class="form-group category-block">
+                    <label for="product-category">Categoria</label>
+                    <select id="product-category" required th:field="*{categoriaId}">
+                        <option value="" selected>Selecione uma categoria</option>
+                        <option value="roupas">Roupas</option>
+                        <option value="acessorio">Acessórios</option>
+                    </select>
+                </div>
+
+                <div class="form-group gender-section">
+                    <label>Gênero</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" th:field="*{genero}" value="masculino" checked>
+                            <span class="radio-custom"></span>
+                            Masculino
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" th:field="*{genero}" value="feminino" checked>
+                            <span class="radio-custom"></span>
+                            Feminino
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group subcategory-section">
+                    <label>Subcategoria</label>
+                    <select id="subcat-roupas" class="subcat-select" data-cat="roupas" th:field="*{subCategoria}">
+                        <option value="">Selecione uma subcategoria</option>
+                        <option value="camisetas">Camisetas</option>
+                        <option value="calcas">Calças</option>
+                        <option value="shorts">Shorts</option>
+                        <option value="moletom">Moletom</option>
+                        <option value="conjuntos">Conjuntos</option>
+                    </select>
+                    <select id="subcat-acessorios" class="subcat-select" data-cat="acessorio"
+                            th:field="*{subCategoria}">
+                        <option value="">Selecione uma subcategoria</option>
+                        <option value="acessoriosEsportivos">Acessórios Esportivos</option>
+                        <option value="acessoriosVariados">Acessórios Váriados</option>
+                        <option value="acessoriosRoupas">Acessórios de Roupas</option>
+                    </select>
+                </div>
+
+                <div class="form-group subcategory-section">
+                    <select id="subcat-acessoriosRoupas" class="subcat-select" data-cat="acessoriosRoupas"
+                            th:field="*{subSubCategoria}">
+                        <option value="">Selecione uma subcategoria</option>
+                        <option value="bones">Bonés</option>
+                        <option value="luvas">Luvas</option>
+                        <option value="meias">Meias</option>
+                        <option value="meias">Mochilas</option>
+                    </select>
+                    <select id="subcat-acessoriosVariados" class="subcat-select" data-cat="acessoriosVariados"
+                            th:field="*{subSubCategoria}">
+                        <option value="">Selecione uma subcategoria</option>
+                        <option value="mochilas">Mochilas</option>
+                        <option value="garrafas">Garrafas</option>
+                    </select>
+                    <select id="subcat-acessoriosEsportivos" class="subcat-select" data-cat="acessoriosEsportivos"
+                            th:field="*{subSubCategoria}">
+                        <option value="">Selecione uma subcategoria</option>
+                        <option value="futebol">Futebol</option>
+                        <option value="basquete">Basquete</option>
+                        <option value="volei">Vôlei</option>
+                        <option value="atletismo">Atletismo</option>
+                        <option value="tenis">Tênis</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="product-images">Imagens do Produto</label>
+                    <div class="file-upload">
+                        <input type="file" id="product-images" name="product-image" multiple accept="image/*">
+                        <label for="product-images" class="file-upload-label">
+                            <span class="file-upload-text">Escolher arquivos</span>
+                            <span class="file-upload-hint">Nenhum arquivo escolhido</span>
+                        </label>
+                    </div>
+                    <small>Você pode selecionar múltiplas imagens.</small>
+                </div>
+            </section>
+
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary"><a></a>Cancelar</button>
+                <button type="reset" class="btn btn-secondary">Limpar</button>
+                <button type="submit" class="btn btn-primary">Cadastrar Produto</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<footer>
+    <div th:replace="fragments/footergeral :: footergeral"></div>
+</footer>
+</body>
+
+<!--chamar o js de cadastro-->
+<script th:src="@{/js/cadastro.js}"></script>
+
+
+</html>
+

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Seu Histórico - Zyra</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta name="description" content="Roupas esportivas da Zyra: camisetas, jaquetas, leggings, shorts e mais.">
+    <!-- CSS Customizado -->
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <link rel="stylesheet" th:href="@{/css/footer.css}">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<div class="col-md-12">
+    <div class="card" style="margin-bottom: 150px; margin-top: 50px;">
+        <div class="card-header">
+            <span class="card-title">Listagem do histórico de compras</span>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table id="basic-datatables" class="display table table-striped table-hover">
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Data</th>
+                        <th>Valor Total</th>
+                        <th>status</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:if="${#lists.isEmpty(historicoCompras)}">
+                        <td colspan="8">Nenhum registro encontrado</td>
+                    </tr>
+
+                    <tr th:each="historico : ${historicoCompras}">
+                        <td th:text="${historico.id}">1</td>
+                        <td th:text="${#dates.format(historico.dataCompra, 'dd/MM/yyyy HH:mm')}">01/01/2024</td>
+                        <td th:text="${#numbers.format(historico.valorTotal, 'BRL', 2)}">R$90,00</td>
+                        <td th:text="${historico.status}">Concluído</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="fragments/footer :: footer"/>
+
+
+</body>
+</html>

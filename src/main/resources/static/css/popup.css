@@ -1,0 +1,248 @@
+.popup-container {
+    display: flex;
+    width: 900px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #fff;
+}
+
+.popup-image-section {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff; /* Cor de fundo caso a imagem não carregue */
+    min-height: 500px;
+    overflow: hidden;
+}
+
+.popup-image-section img {
+    width: 220px;
+    height: auto;
+    object-fit: cover;
+    display: block;
+}
+
+.popup-form-section {
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.popup-form-section h2 {
+    font-size: 2em;
+    margin-bottom: 20px;
+    text-align: left;
+    color: #333;
+}
+
+.popup-social-icons {
+    text-align: right;
+    margin-bottom: 30px;
+}
+
+.popup-social-icons a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #f7f7f7;
+    color: #888;
+    margin-left: 10px;
+    text-decoration: none;
+    font-size: 1.1em;
+    border: 1px solid #ddd;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.popup-social-icons a:hover {
+    background-color: #e0e0e0;
+    color: #555;
+}
+
+.popup-form-group {
+    margin-bottom: 20px;
+}
+
+.popup-form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #555;
+    text-transform: uppercase;
+    font-size: 0.85em;
+}
+
+.popup-form-group input[type="text"],
+.popup-form-group input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1em;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+.popup-form-group input[type="text"]:focus,
+.popup-form-group input[type="password"]:focus {
+    border-color: #e6b33b;
+    outline: none;
+}
+
+.popup-btn-signin {
+    width: 100%;
+    padding: 12px;
+    background-color: #e6b33b; /* Cor dourada */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1.1em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 10px;
+}
+
+.popup-btn-signin:hover {
+    background-color: #d1a030;
+}
+
+.popup-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    font-size: 0.9em;
+}
+
+.popup-remember-me {
+    display: flex;
+    align-items: center;
+    color: #555;
+}
+
+.popup-remember-me input[type="checkbox"] {
+    margin-right: 8px;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    position: relative;
+    cursor: pointer;
+}
+
+.popup-remember-me input[type="checkbox"]:checked {
+    background-color: #e6b33b;
+    border-color: #e6b33b;
+}
+
+.popup-remember-me input[type="checkbox"]:checked::before {
+    content: "\f00c"; /* Ícone do FontAwesome */
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    color: white;
+    font-size: 12px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.popup-forgot-password a {
+    color: #555;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.popup-forgot-password a:hover {
+    color: #e6b33b;
+}
+
+.popup-signup-link {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 0.9em;
+    color: #555;
+}
+
+.popup-signup-link a {
+    color: #e6b33b;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.popup-signup-link a:hover {
+    color: #d1a030;
+}
+
+
+/*Janela pop-up*/
+
+.modalDialog {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 99999;
+
+    /* Centralização usando flex */
+    display: flex;
+    align-items: center;  /* Centraliza verticalmente */
+    justify-content: center; /* Centraliza horizontalmente */
+
+    opacity: 0;
+    transition: opacity 400ms ease-in;
+    pointer-events: none;
+}
+
+.modalDialog:target {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Caixa principal do modal */
+.modalDialog > div {
+    width: 900px;
+    max-width: 90%;
+    position: relative;
+    border-radius: 10px;
+    padding: 0; /* Remove padding extra, já temos na .popup-container */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    background: none;
+}
+
+/* Botão de fechar */
+.close {
+    background: #999;
+    color: #FFFFFF;
+    line-height: 25px;
+    position: absolute;
+    right: -12px;
+    top: -12px;
+    width: 30px;
+    height: 30px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 50%;
+    box-shadow: 1px 1px 3px #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease;
+}
+
+.close:hover {
+    background: #00d9ff;
+}

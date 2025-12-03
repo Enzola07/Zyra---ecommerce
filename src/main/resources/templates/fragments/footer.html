@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="footer">
+
+    <footer id="contato" class="main-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-widget">
+                        <h3 class="footer-title">ZYRA</h3>
+                        <p class="footer-text">Sua loja de confiança para produtos esportivos de alta qualidade.
+                            Transformando paixão em performance.</p>
+                        <div class="social-links">
+                            <a href="https://facebook.com" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="http://instagram.com" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="http://x.com" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                            <a href="https://youtube.com/watch?v=dQw4w9WgXcQ" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <div class="footer-widget">
+                        <h4 class="footer-subtitle">Links Rápidos</h4>
+                        <ul class="footer-links">
+                            <!-- Caminhos originais do código - Links para seções da página -->
+                            <li><a href="../#inicio">Início</a></li>
+                            <li><a href="../#produtos">Produtos</a></li>
+                            <li><a href="../#sobre">Sobre</a></li>
+                            <li><a href="../#servicos">Serviços</a></li>
+                            <li><a th:href="@{home/contato}">Contato</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer-widget">
+                        <h4 class="footer-subtitle">Suporte</h4>
+                        <ul class="footer-links">
+                            <li><a th:href="@{/home/central-de-ajuda}">Central de Ajuda</a></li>
+                            <li><a th:href="@{/home/politica-de-troca}">Política de Troca</a></li>
+                            <li><a th:href="@{/home/termos-de-uso}">Termos de Uso</a></li>
+                            <li><a th:href="@{/home/politica-de-dados}">Política de Privacidade e Protecão de Dados</a></li>
+
+
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer-widget">
+                        <h4 class="footer-subtitle">Contato</h4>
+                        <ul class="footer-contact">
+                            <li>
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Rua Galvão Bueno, 123, Liberdade, São Paulo - SP</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-phone"></i>
+                                <span>+55 (11) 94002-8922</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-envelope"></i>
+                                <span>contato@zyra.com.br</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p style="color: var(--white)">&copy; 2025 Zyra. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

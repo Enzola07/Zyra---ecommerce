@@ -1,0 +1,145 @@
+
+.background {
+    background: url("static/img/produtos/football.jpg") no-repeat center center/cover;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+body {
+    font-family: Arial, sans-serif;
+    background-image: url('../img/estadio.jpg'); /* Caminho da imagem */
+    background-size: cover; /* Ajusta a imagem para cobrir toda a área */
+    background-position: center; /* Centraliza a imagem */
+    background-repeat: no-repeat; /* Evita repetição da imagem */
+    background-attachment: fixed; /* Faz a imagem permanecer fixa ao rolar a página */
+}
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4); /* Cor preta com 50% de opacidade */
+    z-index: -1; /* Mantém a sobreposição atrás do conteúdo */
+}
+/* || */
+.navLogin {
+    background-color: rgba(51, 33, 29);
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.divNavLogin {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+.titleNavLogin {
+    text-decoration: none;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.itensNavLogin {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+    margin: 0;
+    padding: 0;
+}
+
+.itemNavLogin {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #D39A5A;
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+}
+
+p {
+    color: white;
+}
+
+label {
+    font-weight: bold;
+    color: #D39A5A;
+}
+
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="tel"]:focus {
+    border-color: #D39A5A;
+    outline: none;
+    box-shadow: 0 0 5px rgba(211, 154, 90);
+
+}
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"] {
+    width: 100%;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-right: 0px;
+    padding-left: 5px;
+    margin-top: 10px;
+    border: 1px solid #D39A5A;
+    border-radius: 5px;
+    background-color: #fff;
+    font-size: 1rem;
+}
+
+button[type="submit"] {
+    width: 100%;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-right: 0px;
+    padding-left: 0px;
+    margin-top: 17px;
+    background-color: #D9A95B;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    background-color: #91723d;
+}
+
+
+a{
+    color: #D39A5A;
+    font-weight: bold;
+}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Cliente</title>
+    <link href="/css/login.css" rel="stylesheet">
+
+</head>
+<body>
+
+<div class="container-fluid p-0 nav-bar">
+    <nav class="navbar navbar-expand-lg bg-none navbar-dark py-3">
+        <div class="logoo" style="text-align: center">
+            <a href="/home" class="navbar-brand px-lg-4 m-0">
+                <img src="/img/vector.svg" alt="logo" class="img-logo" style="width: 50px; height: auto; padding: 10px
+">
+            </a>
+        </div>
+    </nav>
+</div>
+
+<div class="container">
+    <h1>Login</h1>
+    <form th:action="@{login}" method="post">
+        <div>
+            <label for="email">E-mail:</label>
+            <input type="email" id="email" name="username" required>
+        </div>
+
+        <div>
+            <label for="senha">Senha:</label>
+            <input type="password" id="senha" name="password" required>
+        </div>
+        <div>
+            <button type="submit">Entrar</button>
+        </div>
+        <div style="text-align: center; margin-top: 20px;">
+        <p>Não tem uma conta? <a th:href="@{/login/cadastrar}">Cadastre-se</a></p>
+        </div>
+</form>
+</div>
+</body>
+</html>

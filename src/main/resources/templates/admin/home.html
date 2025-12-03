@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestão Zyra</title>
+    <link rel="stylesheet" th:href="@{/css/styleHomeAdmin.css}">
+    <!-- Font Awesome 5.15.4 (versão compatível com 'fas') -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+<header>
+    <div class="logo-container">
+        <div>
+            <a href="../home">
+                <img src="/img/Vector.svg" alt="logo" class="img-logo"
+                     style="width: 75px; height: auto; padding: 10px;">
+            </a>
+        </div>
+        <div>
+            <h1>Sistema de Gestão Zyra</h1>
+        </div>
+    </div>
+</header>
+
+<main>
+
+    <!-- Card 1: Clientes -->
+    <a th:href="@{/admin/clientes}">
+        <div class="card">
+            <i class="fas fa-users card-icon" alt="Ícone de clientes"></i>
+            <p>Clientes</p>
+        </div>
+    </a>
+
+    <a th:href="@{/admin/produtos}">
+        <div class="card">
+            <img src="/img/camisaRoxa.png" alt="Ícone de produtos">
+            <p style="margin-top: -10px">Produtos</p>
+        </div>
+    </a>
+
+    <!-- Card 2: Admin (fica no meio) -->
+    <a th:href="@{/admin/listagem}">
+        <div class="card">
+            <i class="fas fa-user-tie card-icon" alt="Ícone de admin"></i>
+            <p>Admin</p>
+        </div>
+    </a>
+
+    <!-- Card 3: Produtos -->
+
+</main>
+
+<footer>
+    <div th:replace="fragments/footergeral :: footergeral"></div>
+</footer>
+</body>
+</html>
